@@ -38,6 +38,7 @@ jobs:
             while IFS= read -r -d '' path; do
               case "$path" in
                 renovate.json) validate_config=true ;;
+                .github/workflows/ci.yml) validate_config=true; skip_app=false ;;
                 *) skip_app=false ;;
               esac
             done < "$RUNNER_TEMP/changed-paths"
@@ -47,7 +48,8 @@ jobs:
       - uses: actions/setup-node@v7
         if: steps.diff.outputs.validate_config == 'true'
         with:
-          node-version: '24'
+          node-version: '26'
+          check-latest: true
           package-manager-cache: false
       - name: Validate Renovate configuration
         if: steps.diff.outputs.validate_config == 'true'
