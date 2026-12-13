@@ -45,7 +45,7 @@ jobs:
           echo "ARCHIVE_PATH=dist/${name}.zip" >> "$GITHUB_ENV"
 
       - name: Upload archive to release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ env.ARCHIVE_PATH }}
           fail_on_unmatched_files: true
