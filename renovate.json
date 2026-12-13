@@ -11,6 +11,38 @@
         "pip_requirements"
       ],
       "rangeStrategy": "bump"
+    },
+    {
+      "description": "Automerge stable library patch releases after CI and a three-day release age",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "matchCurrentVersion": "/^v?[1-9]\\d*\\./",
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict",
+      "automerge": true
+    },
+    {
+      "description": "Automerge Python patch releases tested by CI; keep new release lines manual",
+      "matchDatasources": [
+        "python-version"
+      ],
+      "matchManagers": [
+        "pyenv"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "automerge": true
     }
-  ]
+  ],
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "automergeStrategy": "squash",
+  "ignoreTests": false,
+  "internalChecksAsSuccess": false,
+  "separateMinorPatch": true
 }
