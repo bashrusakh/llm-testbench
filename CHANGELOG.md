@@ -2,6 +2,31 @@
 
 All notable release changes for LLM Testbench are tracked here.
 
+## v0.6.0 (2026-12-14)
+
+Runtime and dependency refresh, SQL reference-answer regression coverage, and CI maintenance.
+
+### Breaking changes
+
+- Python 3.15 or newer is required. The maintained interpreter is pinned to 3.15.3 in `.python-version`; the launchers and backend reject older Python release lines. Install a supported interpreter and recreate any virtual environment using an older release line. (#74)
+
+### Changed
+
+- Raise dependency minimums: aiohttp 3.14.5, DuckDB 2.0.1, httpx 0.29.0, and sqlparse 0.6.1. (#71, #79–#82, #86)
+- Configure Renovate with selective CI-gated automerge and separate configuration validation. (#69, #75, #78)
+- Use centralized triage and compliance workflows and refresh contribution guidance. (#61, #63, #65–#67)
+- Update checkout and setup-python actions to v7 and the GitHub release action to v3. (#84, #85, #87)
+
+### Tests
+
+- Add runtime version validation tests. (#74)
+- Execute every shipped reference SQL query against the installed DuckDB engine and compare row counts, columns, and first-row values with the existing answer key, without regenerating the answers. (#88)
+- The full Python CI test step passed on the release baseline (`f4dad11`).
+
+[Full comparison](https://github.com/bashrusakh/llm-testbench/compare/v0.5.0...v0.6.0)
+
+---
+
 ## v0.5.0 (2026-06-29)
 
 Major UI/UX overhaul — four new layout variants (V1-V4), six design channels,
