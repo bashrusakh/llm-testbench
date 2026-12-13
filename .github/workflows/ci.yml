@@ -58,7 +58,7 @@ jobs:
           npx --yes --package renovate@45.30.1 -- renovate-config-validator --no-global renovate.json
       - name: Set up Python
         if: steps.diff.outputs.skip_app != 'true'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
           cache: "pip"
