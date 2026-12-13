@@ -32,12 +32,15 @@ if [[ ! -f "$REQ_FILE" ]]; then
   exit 1
 fi
 
+python3 "$PROJECT_ROOT/python/runtime.py"
+
 if [[ ! -d "$VENV_PATH" ]]; then
   python3 -m venv "$VENV_PATH"
 fi
 
 # shellcheck disable=SC1091
 source "$VENV_PATH/bin/activate"
+python "$PROJECT_ROOT/python/runtime.py"
 python -m pip install --upgrade pip
 python -m pip install -r "$REQ_FILE"
 

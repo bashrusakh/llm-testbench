@@ -10,12 +10,8 @@ permissions:
 
 jobs:
   python:
-    name: Python checks (${{ matrix.python-version }})
+    name: Python checks
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.10", "3.12"]
 
     steps:
       - name: Checkout
@@ -24,7 +20,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version-file: .python-version
           cache: "pip"
           cache-dependency-path: "python/requirements.txt"
 

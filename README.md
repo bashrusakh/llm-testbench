@@ -5,7 +5,6 @@
 **Local multi-benchmark workbench for LLM evaluation**
 
 [![Release](https://img.shields.io/github/v/release/bashrusakh/llm-testbench?sort=semver&style=flat-square)](https://github.com/bashrusakh/llm-testbench/releases)
-[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Local first](https://img.shields.io/badge/local--first-yes-22c55e?style=flat-square)](https://github.com/bashrusakh/llm-testbench)
 [![Tests](https://img.shields.io/badge/tests-187%20passing-22c55e?style=flat-square)](https://github.com/bashrusakh/llm-testbench)
 [![No Docker](https://img.shields.io/badge/docker-not%20required-64748b?style=flat-square)](https://github.com/bashrusakh/llm-testbench)
@@ -75,6 +74,8 @@ run.bat
 ```bash
 ./run.sh
 ```
+
+Use the Python version declared in [`.python-version`](.python-version) (current stable release). Older release lines are not supported. If an existing `.venv` uses an older line, recreate it with the current interpreter.
 
 The launcher creates a virtual environment, installs `python/requirements.txt`, starts the backend, and opens:
 

@@ -152,6 +152,9 @@ async def create_app() -> web.Application:
 
 
 def main() -> None:
+    from python.runtime import require_supported_python
+
+    require_supported_python()
     parser = argparse.ArgumentParser(description="LLM Testbench backend server")
     parser.add_argument("--host", "-b", default="127.0.0.1", help="Bind address")
     parser.add_argument("--port", "-p", type=int, default=8765, help="Port to listen on")

@@ -23,12 +23,17 @@ if not exist "%REQ_FILE%" (
   exit /b 1
 )
 
+python "%PROJECT_ROOT%\python\runtime.py"
+if errorlevel 1 exit /b 1
+
 if not exist "%VENV_PATH%\Scripts\python.exe" (
   python -m venv "%VENV_PATH%"
   if errorlevel 1 exit /b 1
 )
 
 call "%VENV_PATH%\Scripts\activate.bat"
+if errorlevel 1 exit /b 1
+python "%PROJECT_ROOT%\python\runtime.py"
 if errorlevel 1 exit /b 1
 
 python -m pip install --upgrade pip

@@ -19,7 +19,7 @@ Keep the project lightweight: no Docker requirement, no remote services, no larg
 
 ## Tech Stack
 
-- Python 3.10+; CI currently runs Python 3.12.
+- Python: current stable release, pinned in `.python-version`; CI tests that version. Older release lines are not maintained.
 - Server: `aiohttp`.
 - HTTP client: `httpx`.
 - SQL validation: `duckdb`, `sqlparse`.
